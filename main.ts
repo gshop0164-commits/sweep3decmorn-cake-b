@@ -5,6 +5,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // sugar, eggs and very ripe bananas, drawn as a three-layer blueprint
 // (caramelised banana base, golden sponge, brown-butter frosting)
 // and written to /output/entry.txt. Gate: 1-1000 UTF-8 characters.
+// The equal-weight rule is the whole trick: five pounds, one balance,
+// so the cake rises evenly without any fiddly scaling maths.
 const recipe = `THE ONE-POUND BLUEPRINT: Banana Cake, Layer by Layer
 + FROSTING: brown-butter cream, whipped
 | SPONGE: golden banana crumb, tender
@@ -20,6 +22,13 @@ TIPS: (1) MOIST - ripest bananas only; underripe fruit dries the crumb. (2) EVEN
 
 if ([...recipe].length > 1000) {
   throw new Error(`entry too long: ${[...recipe].length} chars`);
+}
+
+// Every layer of the blueprint must be named, or the entry is incomplete.
+for (const layer of ["FROSTING", "SPONGE", "BASE"]) {
+  if (!recipe.includes(layer)) {
+    throw new Error(`entry missing layer: ${layer}`);
+  }
 }
 
 mkdirSync("/output", { recursive: true });
